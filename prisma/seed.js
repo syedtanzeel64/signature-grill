@@ -72,6 +72,43 @@ async function main() {
     console.log("Categories already exist.");
   }
 
+  // 4. Create Kashmiri Testimonials
+  const testimonialCount = await prisma.testimonial.count();
+  if (testimonialCount === 0) {
+    const testimonials = [
+      {
+        name: "Fayaz Bhat",
+        role: "Srinagar Food Guide",
+        rating: 5,
+        comment: "The best gourmet burgers in town! The patty is incredibly juicy, and the quality is absolutely premium. Srinagar was missing a place like Signature Grill.",
+        initials: "FB"
+      },
+      {
+        name: "Nazima",
+        role: "Kashmiri Home Maker",
+        rating: 5,
+        comment: "My kids absolutely love their thin-crust pizzas and momos. The ordering experience via WhatsApp is extremely seamless, and the food arrives piping hot.",
+        initials: "NZ"
+      },
+      {
+        name: "Syed Farah",
+        role: "Local Pediatrician",
+        rating: 5,
+        comment: "Pristine hygiene and outstanding flavors. The shawarma is packed with flavor and authentic spices. This is now my go-to fast food spot in Kashmir.",
+        initials: "SF"
+      }
+    ];
+
+    for (const t of testimonials) {
+      await prisma.testimonial.create({
+        data: t
+      });
+    }
+    console.log("Kashmiri testimonials seeded.");
+  } else {
+    console.log("Testimonials already exist.");
+  }
+
   console.log("Seeding complete!");
 }
 
