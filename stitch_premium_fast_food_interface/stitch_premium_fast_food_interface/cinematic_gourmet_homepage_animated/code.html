@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border: 1px solid rgba(255, 179, 182, 0.4);
+            box-shadow: 0 20px 40px rgba(225, 29, 72, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(225, 29, 72, 0.2) 0%, transparent 70%);
+            animation: pulse-glow 4s ease-in-out infinite alternate;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(255, 179, 182, 0.3);
+        }
+        @keyframes pulse-glow {
+            0% { opacity: 0.5; transform: translate(-50%, 0) scale(1); }
+            100% { opacity: 0.8; transform: translate(-50%, 5%) scale(1.1); }
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-item {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-item:hover img {
+            transform: scale(1.05);
+        }
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353534;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffb3b6;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-primary-container": "#fffaf9",
+                        "outline": "#ac8889",
+                        "surface-container": "#201f1f",
+                        "primary": "#ffb3b6",
+                        "tertiary": "#c6c6c7",
+                        "secondary": "#ffb690",
+                        "secondary-container": "#ec6a06",
+                        "on-primary-fixed-variant": "#920028",
+                        "on-primary": "#68001a",
+                        "on-secondary-fixed": "#341100",
+                        "secondary-fixed-dim": "#ffb690",
+                        "primary-container": "#e11d48",
+                        "on-background": "#e5e2e1",
+                        "tertiary-container": "#727474",
+                        "on-surface-variant": "#e5bdbe",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#783200",
+                        "inverse-on-surface": "#313030",
+                        "primary-fixed-dim": "#ffb3b6",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#353534",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "primary-fixed": "#ffdada",
+                        "error-container": "#93000a",
+                        "surface-dim": "#131313",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#fbfbfb",
+                        "outline-variant": "#5c3f40",
+                        "on-secondary": "#552100",
+                        "on-secondary-container": "#4a1c00",
+                        "surface": "#131313",
+                        "surface-container-low": "#1c1b1b",
+                        "secondary-fixed": "#ffdbca",
+                        "tertiary-fixed": "#e2e2e2",
+                        "inverse-primary": "#be0037",
+                        "surface-container-lowest": "#0e0e0e",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary": "#2f3131",
+                        "surface-container-highest": "#353534",
+                        "background": "#131313",
+                        "surface-tint": "#ffb3b6",
+                        "surface-bright": "#3a3939",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary-fixed": "#40000c",
+                        "inverse-surface": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "container-max": "1280px",
+                        "bento-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-body-md text-on-surface bg-background">
+<!-- TopNavBar Shell -->
+<nav class="fixed top-0 w-full z-50 bg-transparent transition-all duration-500" id="navbar">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<span class="font-display-lg text-headline-md font-extrabold tracking-tighter text-on-surface">LUXE BITES</span>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md font-medium tracking-wide text-primary border-b-2 border-primary pb-1" href="#">Menu</a>
+<a class="font-body-md text-body-md font-medium tracking-wide text-on-surface/70 hover:text-on-surface transition-colors" href="#">Locations</a>
+<a class="font-body-md text-body-md font-medium tracking-wide text-on-surface/70 hover:text-on-surface transition-colors" href="#">Our Story</a>
+<a class="font-body-md text-body-md font-medium tracking-wide text-on-surface/70 hover:text-on-surface transition-colors" href="#">Rewards</a>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2.5 rounded-full font-bold active:scale-95 transition-transform hover:brightness-110">
+            Order Now
+        </button>
+</div>
+</nav>
+<main class="pt-0">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center px-margin-mobile md:px-margin-desktop overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-black/60 z-10"></div>
+<img class="w-full h-full object-cover animate-float" data-alt="A hyper-realistic, cinematic close-up of a gourmet double-patty wagyu burger with melting artisan cheese and crispy gold-tinted fries." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcZj8dg4ktSWSRyGj8UiyPZOVRkaOH_-OLxYQA-Mkb6C76D8Roz1hs1URhG3pIBoCGvCvpV0cR1WmLdgR2cJnDDsw2WyU_gOc0Taf04KMa-S53BCJWOwvlKmEbhs10hqtuN0sRMue7RK4UUVqcpOKHdaYNBZ_i9cYBVPtzmYr4Vx64_MCxqRjtADqslOTR0Y-ZHM-J5oZ1L35g7hvC2ZUtu1m_bkZL_PqwjUp1h5Xh-UVK7NbpXgZ4Sa_LYtAIwvt4bAbKGfj7tEA" style="animation-duration: 8s;"/>
+</div>
+<div class="relative z-20 text-center max-w-4xl reveal active">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6 text-glow">
+                Taste the <span class="text-primary">Real Flavor</span>
+</h1>
+<p class="font-body-lg text-body-lg md:text-headline-md text-on-surface/80 mb-10 max-w-2xl mx-auto">
+                Experience the pinnacle of culinary indulgence with our chef-crafted gourmet fast food collection.
+            </p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-4">
+<button class="w-full md:w-auto bg-primary-container text-on-primary-container px-10 py-4 rounded-full font-bold text-lg hover:brightness-110 transition-all active:scale-95">
+                    Order Now
+                </button>
+<button class="w-full md:w-auto glass-card text-on-surface px-10 py-4 rounded-full font-bold text-lg active:scale-95">
+                    Explore Menu
+                </button>
+</div>
+</div>
+<!-- Atmospheric Glow -->
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-[40%] hero-glow z-10"></div>
+</section>
+<!-- Bento Grid Categories -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto reveal">
+<div class="mb-12">
+<span class="font-label-caps text-label-caps text-primary mb-2 block">CURATED COLLECTIONS</span>
+<h2 class="font-headline-lg text-headline-lg">Explore by Category</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-bento-gap auto-rows-[180px]">
+<!-- Burgers (Large) -->
+<div class="col-span-2 row-span-2 glass-card rounded-xl overflow-hidden relative group cursor-pointer bento-item">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="Top-down view of a gourmet artisanal burger" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEEkGyOMhbXEyfOc3Cdekm-Mx_qQrJF-PwlAMvOMipZZjSSS7Aci_3neM3cUeXIXGL89SkwdWORZRcVE0iyEtMKuoOc0dgcTgy8PuihIx64uTfalbSYK6cy3ypwOGGJ5-AmsGp7WRd-OSOvSEAaN_-8c_uwPIHer_TpeXPhi3Y4Ghrwi4F4h7lSBBDEQmEFKM4ozPAU1qUDp_y9KnExTF8vS5FvMXuKX7hXzdofX8gCaCQu-hODeT7-g5joFu7K98N7n5lUNZYCNE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="font-headline-md text-on-surface">Gourmet Burgers</span>
+</div>
+</div>
+<!-- Pizza -->
+<div class="col-span-2 row-span-1 glass-card rounded-xl overflow-hidden relative group cursor-pointer bento-item">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="Rustic thin-crust pizza" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ__1Dv5C3NIUSgWyfNLZTv90UbxgSUOCPy53iU2yI1z5KL_2F-ZiWk8UccDPfzUkl8Yy8WU0ag7OZd7PZQiN10W6LFH48c-W1DxZzcZUP3uds_Lu-ZDu-D1L3MlPrJMWSTUuOCCfQuJ-Rl7Ldd3UzrMLyYPGBkaLYtuBDukDCAs0Er1eYEzx_Xn3PFxJHS77KV8HbKOo79i1zyZifwrvlc9Hpv0745R9N5PewWenCgQq8f-SIiueC3PJh1Hgt6KrmNI-ADdPRD9w"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="font-headline-md text-on-surface">Artisan Pizza</span>
+</div>
+</div>
+<!-- Fried Chicken -->
+<div class="col-span-2 row-span-2 glass-card rounded-xl overflow-hidden relative group cursor-pointer bento-item">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="Crispy southern fried chicken" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzd3XjPL1kytQvTDQyXeD5smZyLfPRgKqLEMftGq8JToDMOlEcpuGgiML9dvnSCRZIztusGnQCZTI-1ZbWGjUUZW_w13knyiJGbCdKzHRuvOvi9oSf7TGm0P8-Pc6iUOLfeH-QNEKKEDzjHQYeWjalKEP14DsmulvDQYPaW9EJpxCGDk44RtOlc_Oe6kNE5K6vVl3qhKF4aiZaa3dV6a0MzkL_asHAkcMZNtPEsqztUlMTY-oI6Mqcb4o63bVxOVR1dwccgllNQMM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="font-headline-md text-on-surface">Fried Chicken</span>
+</div>
+</div>
+<!-- Sides -->
+<div class="col-span-1 row-span-1 glass-card rounded-xl overflow-hidden relative group cursor-pointer bento-item">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="Elegant bowl of seasoned potato wedges" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPLk1-LUeVw1zmUJPClRJLiyHW8gtKkR9WuvGAmYuw8TA5z9Ae8N4KcZe0JTUJ4ijX7GgEKrDH4-OCS8nzcGS0lsoV9Fv1mIGtAp2F7TPhQvqH5g36AVOFsCEC18dKrfva5xXJGg2XhhmnjTW9MPbVPKzXY_ue4EnMsazAqIv_WBctlLRRIuWVBquMaKalpY3ZT-s41Oy0kfhb3kDeMOXvGj220dUTEE6OpzXckRNzidva11fOAhdIeVvm2XArps86tA69ZHO58Yg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+<span class="font-body-lg font-bold">Sides</span>
+</div>
+</div>
+<!-- Shakes -->
+<div class="col-span-1 row-span-1 glass-card rounded-xl overflow-hidden relative group cursor-pointer bento-item">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="Thick, chocolate hazelnut milkshake" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc9wBUlLtJbaV95MTDUN2kbn-otHoZhtBOoaV_DG88dSfbZ0VMBdlWlSe8i1F4urtRSCpUUfTNFvC5gBZEo3Z4gP5PEOHeUAW7tRanfpYFpmu40xl1BQudoQYNISadqWg_7mf53ad6Ux3a2IgTbsnHgO94n3EoTkBGEJy2-j_iUsWD5MIv4TDOHuchIA_yjYVxDnsFfUMupz-nknooskOSQrbb-QlgCyn6BUoFFz4qXo5BjS2F2LE2gjP2pabUckjDHLxmBmvh4YU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+<span class="font-body-lg font-bold">Shakes</span>
+</div>
+</div>
+<!-- Desserts (Wide) -->
+<div class="col-span-2 row-span-1 glass-card rounded-xl overflow-hidden relative group cursor-pointer bento-item">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="Decadent chocolate lava cake" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaFR67Imy3mdatdkwFb-uWaMBKoj3OWs4-pd6nLbX3Ivf7chNS4MtBWsMW4U3-1kcKReiUZG4K8pFafohURw2bcresimy68exd0kvJ9NuhHo0zyz_ifzGJ35d1LhjwAdlxmYZONbJq4ZR9ihnFgLcyH8YE-w2qrYhFk04i_EFst4YpTZUAqxdgJD31AbHU1TtI5ExiKQG5P9XA09FOAvNAv0EASS8xbtWfFtPDe5rlepFPhK6buFKwXoBMQy-nYaPdwHDroPe6Q5c"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="font-headline-md text-on-surface">Sweet Endings</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Items -->
+<section class="py-24 bg-surface-container-lowest reveal">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+<div>
+<span class="font-label-caps text-label-caps text-primary mb-2 block">SIGNATURE SELECTIONS</span>
+<h2 class="font-headline-lg text-headline-lg">Chef's Featured Picks</h2>
+</div>
+<button class="text-primary font-bold hover:underline flex items-center gap-2 group">
+                    View Full Menu <span class="material-symbols-outlined transition-transform group-hover:translate-x-2">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Item 1 -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col group">
+<div class="h-64 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Signature Zinger Burger" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE400sWpEdUwGjoALka68jRQSPnKKZC6wk93D5bL5ZDom8Mf1gNp-4S0kCWEEwYavJDZU8vwc0Vpjtnt_u_XpVrOs6dx05tACwQ2336sk6Xv-x2dFfqzuxCga6mxIOLtPPqkk6WFSlvAae1phs7ann5kcTKzPbYFdIIwgbbNVCaPJJ5fOXsUqjs__1D6WVD3oTFgJAggBx0KNCCEK9mrzGn8D_aiF7huWXCIFkHuW3JPjAFIzHFL262MfIfElJeZ-W224roXirlog"/>
+<div class="absolute top-4 right-4 bg-primary-container text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">Best Seller</div>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface">The Grand Zinger</h3>
+<span class="text-primary font-bold text-xl">$14.99</span>
+</div>
+<p class="text-on-surface-variant mb-6 flex-grow">Triple-breaded spicy chicken fillet, signature luxury sauce, and heritage greens on a toasted buttered brioche.</p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface font-bold">4.9</span>
+<span class="ml-1 text-on-surface-variant text-sm">(2.4k reviews)</span>
+</div>
+<button class="bg-white/5 hover:bg-primary-container hover:text-white border border-white/10 p-3 rounded-xl transition-all duration-300">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col group">
+<div class="h-64 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Premium Chicken Shawarma" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV_HOvPaLCePnWVpydK4kKWzPLrIgINx14r7r-XWEtG5jPY3YW6XGO_ixOldIXcEFtlPezxn95hov5tuMc0jhjiDswAHMST4Pyw5LlaSXtzHVRmWfsdzbQ9oVE7lpRL1MeTdpyWJ7pzvZQ1JAwhhhgOoZeIe4G3e4bvwafQH1T44DLo623Ng_woOZ_kJ79J_8K5MN9NEEFteB4-TFUjcHswqsdUewP81bY2u7QCBqyzNDVfHzUapZMh3qb3PLXLmBehXB0x8skSQs"/>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface">Royal Shawarma</h3>
+<span class="text-primary font-bold text-xl">$12.50</span>
+</div>
+<p class="text-on-surface-variant mb-6 flex-grow">Slow-roasted heritage chicken, garlic emulsion, and fermented pickles wrapped in hand-stretched artisan lavash.</p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface font-bold">4.8</span>
+<span class="ml-1 text-on-surface-variant text-sm">(1.8k reviews)</span>
+</div>
+<button class="bg-white/5 hover:bg-primary-container hover:text-white border border-white/10 p-3 rounded-xl transition-all duration-300">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col group">
+<div class="h-64 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Tandoori Pizza" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPY3zCcCSy62vVUkq6ON6v7U0BWH-sOEG-dVxy5wCfB4i0HYs8P8nihtZqWtBh4PQROOCsobXGuahztxtH9RBz1XAIL6DvpLjjlhAGEBZ1x2sSOQZiCEee6qaD3zrzRfSUEtBqFABz8ybHDkVeImIELV8BKzAZZsfp_XQu5Rt3ZN5Hen1_Zko-wDfwGL8a8nEmbOHGmvhtj4hrhCdq3h7-u-siBiJ2DneaZ-COumfVzu1h6n6BRfDlpMJdHUWgGWupSvP2AljwV2k"/>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface">Tandoori Ember</h3>
+<span class="text-primary font-bold text-xl">$18.00</span>
+</div>
+<p class="text-on-surface-variant mb-6 flex-grow">Charcoal-grilled tandoori chicken, san marzano tomatoes, and buffalo mozzarella on a 48-hour fermented crust.</p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface font-bold">4.9</span>
+<span class="ml-1 text-on-surface-variant text-sm">(950 reviews)</span>
+</div>
+<button class="bg-white/5 hover:bg-primary-container hover:text-white border border-white/10 p-3 rounded-xl transition-all duration-300">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Signature Combo Banner -->
+<section class="py-16 px-margin-mobile md:px-margin-desktop reveal">
+<div class="max-w-container-max mx-auto glass-card rounded-3xl overflow-hidden relative flex flex-col md:flex-row items-center group">
+<div class="absolute inset-0 bg-primary/5 z-0 pointer-events-none"></div>
+<div class="w-full md:w-1/2 p-12 md:p-20 relative z-10 text-center md:text-left">
+<span class="font-label-caps text-label-caps text-primary mb-4 block">LIMITED TIME EXPERIENCE</span>
+<h2 class="font-display-lg text-display-lg-mobile md:text-headline-lg mb-6">The Family Combo Feast</h2>
+<p class="font-body-lg text-on-surface-variant mb-8 max-w-md">2 Large Gourmet Pizzas, 2 Wagyu Burgers, a family bucket of crisp wings, and 4 premium shakes. Perfect for high-end gatherings.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+<span class="text-3xl font-extrabold text-primary">$89.00 <span class="text-lg line-through text-on-surface/40 ml-2 font-normal">$124.00</span></span>
+<button class="bg-primary-container text-white px-8 py-3 rounded-full font-bold active:scale-95 transition-all shadow-lg hover:shadow-primary-container/40">
+                        Claim Deal
+                    </button>
+</div>
+</div>
+<div class="w-full md:w-1/2 h-[400px] md:h-[600px] relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="A luxurious spread of gourmet fast food items" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjKyFdJRoeQIOD4bwS0yU7XSJNbK_cMYzPohjZLRd4e-qRloBZlc1JIysPDapbfxWTSscQu90fqRqDDa5IGHoNwxpIHEBzxssp6RZgPOAe3jlwF-0er3F6tOVO5IsMVZRZLs5tcuBMWB2WhtmmipT9STZtqIWFHW7M698Qx78tDBAbkew-VBKFOkVIM8x633UMDpEEuiyYgsNYpoI01e5EhWZOxik4uahzIJSNpbPUvs0MRsOEOTKOY1Wqj1b7a0EFVEUz_MA14xE"/>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto reveal">
+<div class="flex flex-col lg:flex-row gap-20 items-center">
+<div class="w-full lg:w-1/2 relative">
+<div class="aspect-[4/5] rounded-3xl overflow-hidden glass-card p-2">
+<img class="w-full h-full object-cover rounded-2xl animate-float" data-alt="A professional head chef in a sharp black uniform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCi5Wu9aYLC6WwpLs4wE4EDk89zitn2BmmQ__YwQ5tezd0MMRRvAs0MZiB1GRwKQxaJcLjyK0-OVHkdK4-JbtqP7VJWtHLsTqlUcI8t5Wme0kMZROas2QYc7pGlP8bqnx2p5hVD_IGpIRgHq66jaXXUiKPvjpxCdNSxVot1T6h00rxRaaKCnEXdFjBDACXuiTiAST_s_3iLaWFGUEZDwXMuA7ZHxQFHmhUwidKPxFZp88spq0zMrjMavcv1958ecrrC_FhkMp6yKOg" style="animation-delay: -2s;"/>
+</div>
+<!-- Stats Floating Card -->
+<div class="absolute -bottom-10 -right-4 md:-right-10 glass-card p-8 rounded-2xl border border-primary/20 max-w-[240px] animate-float">
+<div class="mb-4">
+<span class="text-4xl font-extrabold text-primary">15+</span>
+<p class="text-sm text-on-surface-variant font-medium">Years of Culinary Innovation</p>
+</div>
+<div class="border-t border-white/10 pt-4">
+<span class="text-4xl font-extrabold text-primary">48h</span>
+<p class="text-sm text-on-surface-variant font-medium">Slow-Fermented Artisan Doughs</p>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-1/2">
+<span class="font-label-caps text-label-caps text-primary mb-2 block">OUR PHILOSOPHY</span>
+<h2 class="font-display-lg text-headline-lg mb-8">Redefining Indulgence, One Bite at a Time.</h2>
+<p class="font-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                    Luxe Bites was born from a simple desire: to elevate fast food to a fine dining experience. We source only the finest wagyu, organic poultry, and seasonal produce to create dishes that are as visually stunning as they are delicious.
+                </p>
+<div class="grid grid-cols-2 gap-8 mb-10">
+<div class="flex flex-col group">
+<span class="material-symbols-outlined text-primary mb-3 text-4xl transition-transform group-hover:scale-110">eco</span>
+<h4 class="font-bold mb-1">Eco-Conscious</h4>
+<p class="text-sm text-on-surface-variant">100% sustainable packaging and carbon-neutral delivery.</p>
+</div>
+<div class="flex flex-col group">
+<span class="material-symbols-outlined text-primary mb-3 text-4xl transition-transform group-hover:scale-110">workspace_premium</span>
+<h4 class="font-bold mb-1">Quality First</h4>
+<p class="text-sm text-on-surface-variant">Every ingredient is trace-mapped from farm to table.</p>
+</div>
+</div>
+<button class="group flex items-center gap-4 text-white font-bold text-lg">
+                    Learn More about our Journey 
+                    <span class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-primary transition-all duration-300">
+<span class="material-symbols-outlined">arrow_outward</span>
+</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-24 bg-surface-container-low overflow-hidden reveal">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<span class="font-label-caps text-label-caps text-primary mb-2 block">GUEST VOICES</span>
+<h2 class="font-headline-lg text-headline-lg">What Our Connoisseurs Say</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Review 1 -->
+<div class="glass-card p-10 rounded-3xl relative">
+<span class="material-symbols-outlined text-primary/20 absolute top-8 right-8 text-6xl" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<div class="flex mb-6 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg italic mb-8 text-on-surface">"The Wagyu Burger is quite literally a religious experience. I never thought fast food could feel this premium. The packaging alone is a work of art."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-bright overflow-hidden">
+<div class="w-full h-full bg-primary/20 flex items-center justify-center text-primary font-bold">JV</div>
+</div>
+<div>
+<h5 class="font-bold">Julian V.</h5>
+<p class="text-xs text-on-surface-variant font-label-caps">LUXE REWARDS MEMBER</p>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="glass-card p-10 rounded-3xl relative border-primary/30">
+<span class="material-symbols-outlined text-primary/20 absolute top-8 right-8 text-6xl" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<div class="flex mb-6 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg italic mb-8 text-on-surface">"Unbelievable quality. The pizza crust has that perfect leopard-spotting you only find in artisan bakeries. Luxe Bites is in a league of its own."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-bright overflow-hidden">
+<div class="w-full h-full bg-primary/20 flex items-center justify-center text-primary font-bold">ER</div>
+</div>
+<div>
+<h5 class="font-bold">Elena R.</h5>
+<p class="text-xs text-on-surface-variant font-label-caps">FOOD CRITIC</p>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="glass-card p-10 rounded-3xl relative">
+<span class="material-symbols-outlined text-primary/20 absolute top-8 right-8 text-6xl" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<div class="flex mb-6 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg italic mb-8 text-on-surface">"Ordering through the app is as smooth as silk. The live tracker is precise, and the food arrived piping hot and perfectly presented."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-bright overflow-hidden">
+<div class="w-full h-full bg-primary/20 flex items-center justify-center text-primary font-bold">MT</div>
+</div>
+<div>
+<h5 class="font-bold">Marcus T.</h5>
+<p class="text-xs text-on-surface-variant font-label-caps">TECH EXECUTIVE</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Mobile App Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-black overflow-hidden reveal">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row items-center gap-20">
+<div class="w-full md:w-1/2">
+<span class="font-label-caps text-label-caps text-primary mb-4 block">LUXE ON THE GO</span>
+<h2 class="font-display-lg text-headline-lg mb-6">The Future of Fast Food is in Your Pocket</h2>
+<p class="font-body-lg text-on-surface-variant mb-10">Download our app for exclusive early access to seasonal menu items, personalized recommendations, and seamless concierge-level delivery tracking.</p>
+<div class="flex flex-wrap gap-4">
+<div class="bg-surface-container h-16 w-48 rounded-xl flex items-center justify-center border border-white/10 cursor-pointer hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined mr-2">ios</span>
+<div class="text-left leading-none">
+<span class="text-[10px] block">Download on the</span>
+<span class="font-bold text-lg">App Store</span>
+</div>
+</div>
+<div class="bg-surface-container h-16 w-48 rounded-xl flex items-center justify-center border border-white/10 cursor-pointer hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined mr-2">play_store_installed</span>
+<div class="text-left leading-none">
+<span class="text-[10px] block">Get it on</span>
+<span class="font-bold text-lg">Google Play</span>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 relative">
+<div class="relative z-10 w-full max-w-[320px] mx-auto rounded-[3rem] border-[8px] border-surface-variant overflow-hidden shadow-2xl shadow-primary/20 animate-float">
+<img class="w-full h-full object-cover" data-alt="A premium smartphone displaying a sleek food ordering app" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKGVdTEnKyj8p3pqMX_MgLi0tyri_xUlyZxJTOxj9T-JC9RtiEvIrfZ3Gg6YZ7OUwD_3Eo19obLr-m1bq7JE86tw5xdV1rDALlFaM1vykRo22ZolAMB8OFU1ze8Zzjsrbc836NNXCZtJJRHCogZeLDiZSss-tTj5HbutUuGNWN25sCpQxDh0i-jGd2lR7dd6JuDq6asDZNk3uYKoKxeKatcDhDUGzbxN1ZLeRAuKy0XHQsCH1BkkevN16wUef9tnNN5yJcYULK4Uc"/>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[140%] bg-primary/10 rounded-full blur-[120px] -z-10 animate-pulse"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-16 reveal">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<span class="font-display-lg text-headline-md text-on-surface block mb-6">LUXE BITES</span>
+<p class="text-on-surface-variant text-sm mb-6">Gourmet Indulgence. Redefined for the Modern Lifestyle.</p>
+<div class="flex gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+</div>
+</div>
+<div>
+<h5 class="font-bold mb-6 text-on-surface">Explore</h5>
+<ul class="space-y-4">
+<li><a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">MENU</a></li>
+<li><a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">LOCATIONS</a></li>
+<li><a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">REWARDS</a></li>
+<li><a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">OUR STORY</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6 text-on-surface">Support</h5>
+<ul class="space-y-4">
+<li><a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">PRIVACY POLICY</a></li>
+<li><a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">TERMS OF SERVICE</a></li>
+<li><a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">ALLERGENS</a></li>
+<li><a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">CAREERS</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6 text-on-surface">Newsletter</h5>
+<p class="text-sm text-on-surface-variant mb-4">Subscribe for exclusive invites to tasting events.</p>
+<div class="flex">
+<input class="bg-surface-variant border-none rounded-l-lg w-full text-sm placeholder:font-label-caps focus:ring-1 focus:ring-primary" placeholder="email@luxe.com" type="email"/>
+<button class="bg-primary-container text-white px-4 rounded-r-lg hover:brightness-110 transition-all">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mt-16 pt-8 border-t border-white/5">
+<p class="font-label-caps text-label-caps text-on-surface-variant text-center opacity-80">© 2024 LUXE BITES GOURMET. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+<script>
+    // Smooth scroll and intersection observer for entrance animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            nav.classList.add('bg-surface/80', 'backdrop-blur-xl', 'border-b', 'border-white/10', 'shadow-lg');
+            nav.classList.remove('bg-transparent');
+        } else {
+            nav.classList.add('bg-transparent');
+            nav.classList.remove('bg-surface/80', 'backdrop-blur-xl', 'border-b', 'border-white/10', 'shadow-lg');
+        }
+    });
+
+    // Premium hover tilt effect for glass cards
+    document.querySelectorAll('.glass-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = (y - centerY) / 15;
+            const rotateY = (centerX - x) / 15;
+            
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02) translateY(-8px)`;
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1) translateY(0)';
+        });
+    });
+</script>
+</body></html>

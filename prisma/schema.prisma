@@ -1,0 +1,137 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Admin {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String
+  slug      String    @unique
+  image     String
+  sortOrder Int       @default(0)
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Product {
+  id           String         @id @default(uuid())
+  name         String
+  slug         String         @unique
+  description  String
+  price        Decimal
+  comparePrice Decimal?
+  rating       Float          @default(5.0)
+  reviewsCount Int            @default(0)
+  kcal         Int?
+  badge        String?
+  categoryId   String
+  category     Category       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  isFeatured   Boolean        @default(false)
+  isCombo      Boolean        @default(false)
+  isActive     Boolean        @default(true)
+  images       ProductImage[]
+  variants     ProductVariant[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([categoryId])
+}
+
+model ProductImage {
+  id        String   @id @default(uuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([productId])
+}
+
+model ProductVariant {
+  id        String   @id @default(uuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  label     String
+  price     Decimal
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([productId])
+}
+
+model Setting {
+  id             String  @id @default("site_settings")
+  logoUrl        String?
+  restaurantName String  @default("Signature Grill")
+  tagline        String  @default("Premium Fast Food Experience")
+  contactNumber  String  @default("+1234567890")
+  email          String  @default("hello@signaturegrill.com")
+  address        String  @default("123 Gourmet Avenue, Food City, FC 10001")
+  heroTitle      String  @default("Taste the Real Flavor")
+  heroSubtitle   String  @default("Experience the pinnacle of culinary indulgence with our chef-crafted gourmet fast food collection.")
+  whatsappNumber String  @default("+1234567890")
+  deliveryCharge Decimal @default(5.00)
+  taxRate        Decimal @default(0.08)
+  currency       String  @default("$")
+  openingHours   String  @default("Mon-Sun: 11:00 AM - 11:00 PM")
+  seoTitle       String  @default("Signature Grill | Premium Fast Food Restaurant")
+  seoDescription String  @default("Signature Grill is a premium, digital-first fast food dining experience.")
+  privacyPolicy  String  @default("This is our default privacy policy content. Please edit this in Admin Settings.")
+  termsOfService String  @default("This is our default terms and conditions content. Please edit this in Admin Settings.")
+  updatedAt      DateTime @updatedAt
+}
+
+model Banner {
+  id        String   @id @default(uuid())
+  title     String
+  subtitle  String?
+  imageUrl  String
+  linkUrl   String?
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Order {
+  id              String   @id @default(uuid())
+  customerName    String
+  customerPhone   String
+  customerAddress String
+  items           Json
+  subtotal        Decimal
+  deliveryCharge  Decimal
+  tax             Decimal
+  total           Decimal
+  notes           String?
+  status          String   @default("PENDING")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(uuid())
+  name      String
+  role      String   @default("Guest")
+  rating    Int      @default(5)
+  comment   String
+  initials  String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

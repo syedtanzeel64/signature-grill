@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menu | LUXE BITES GOURMET</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "on-primary-container": "#fffaf9",
+                      "outline": "#ac8889",
+                      "surface-container": "#201f1f",
+                      "primary": "#ffb3b6",
+                      "tertiary": "#c6c6c7",
+                      "secondary": "#ffb690",
+                      "secondary-container": "#ec6a06",
+                      "on-primary-fixed-variant": "#920028",
+                      "on-primary": "#68001a",
+                      "on-secondary-fixed": "#341100",
+                      "secondary-fixed-dim": "#ffb690",
+                      "primary-container": "#e11d48",
+                      "on-background": "#e5e2e1",
+                      "tertiary-container": "#727474",
+                      "on-surface-variant": "#e5bdbe",
+                      "on-error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#783200",
+                      "inverse-on-surface": "#313030",
+                      "primary-fixed-dim": "#ffb3b6",
+                      "error": "#ffb4ab",
+                      "surface-variant": "#353534",
+                      "on-tertiary-fixed-variant": "#454747",
+                      "primary-fixed": "#ffdada",
+                      "error-container": "#93000a",
+                      "surface-dim": "#131313",
+                      "on-error": "#690005",
+                      "on-tertiary-container": "#fbfbfb",
+                      "outline-variant": "#5c3f40",
+                      "on-secondary": "#552100",
+                      "on-secondary-container": "#4a1c00",
+                      "surface": "#131313",
+                      "surface-container-low": "#1c1b1b",
+                      "secondary-fixed": "#ffdbca",
+                      "tertiary-fixed": "#e2e2e2",
+                      "inverse-primary": "#be0037",
+                      "surface-container-lowest": "#0e0e0e",
+                      "tertiary-fixed-dim": "#c6c6c7",
+                      "on-surface": "#e5e2e1",
+                      "on-tertiary": "#2f3131",
+                      "surface-container-highest": "#353534",
+                      "background": "#131313",
+                      "surface-tint": "#ffb3b6",
+                      "surface-bright": "#3a3939",
+                      "surface-container-high": "#2a2a2a",
+                      "on-primary-fixed": "#40000c",
+                      "inverse-surface": "#e5e2e1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "margin-mobile": "20px",
+                      "margin-desktop": "64px",
+                      "container-max": "1280px",
+                      "bento-gap": "16px"
+              },
+              "fontFamily": {
+                      "display-lg-mobile": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-caps": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "display-lg-mobile": ["40px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(26, 26, 26, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 179, 182, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -20px rgba(225, 29, 72, 0.15);
+        }
+        .product-image-container img {
+            transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .glass-card:hover .product-image-container img {
+            transform: scale(1.08);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353534;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffb3b6;
+        }
+        .filter-active {
+            background-color: #e11d48;
+            color: white;
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-white">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm h-20">
+<div class="flex justify-between items-center h-full px-margin-desktop max-w-container-max mx-auto">
+<a class="font-display-lg text-headline-md font-extrabold tracking-tighter text-on-surface" href="#">LUXE BITES</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md font-medium tracking-wide text-primary border-b-2 border-primary pb-1" href="#">Menu</a>
+<a class="font-body-md text-body-md font-medium tracking-wide text-on-surface/70 hover:text-on-surface transition-colors" href="#">Locations</a>
+<a class="font-body-md text-body-md font-medium tracking-wide text-on-surface/70 hover:text-on-surface transition-colors" href="#">Our Story</a>
+<a class="font-body-md text-body-md font-medium tracking-wide text-on-surface/70 hover:text-on-surface transition-colors" href="#">Rewards</a>
+</div>
+<button class="bg-primary-container text-on-primary-container px-8 py-3 rounded-full font-bold active:scale-95 transition-all duration-300 hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
+                Order Now
+            </button>
+</div>
+</nav>
+<main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Header & Filter -->
+<header class="mb-16 text-center md:text-left">
+<h1 class="font-display-lg text-headline-lg md:text-display-lg mb-8 tracking-tighter">Explore Our <span class="text-primary-container">Menu</span></h1>
+<div class="flex flex-wrap gap-3 justify-center md:justify-start">
+<button class="filter-btn filter-active px-6 py-2 rounded-full border border-outline-variant font-label-caps text-label-caps transition-all duration-300">ALL</button>
+<button class="filter-btn px-6 py-2 rounded-full border border-outline-variant font-label-caps text-label-caps text-on-surface-variant hover:border-primary transition-all duration-300">BURGERS</button>
+<button class="filter-btn px-6 py-2 rounded-full border border-outline-variant font-label-caps text-label-caps text-on-surface-variant hover:border-primary transition-all duration-300">PIZZA</button>
+<button class="filter-btn px-6 py-2 rounded-full border border-outline-variant font-label-caps text-label-caps text-on-surface-variant hover:border-primary transition-all duration-300">CHICKEN</button>
+<button class="filter-btn px-6 py-2 rounded-full border border-outline-variant font-label-caps text-label-caps text-on-surface-variant hover:border-primary transition-all duration-300">VEGAN</button>
+</div>
+</header>
+<!-- Menu Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Item 1: Signature Burger -->
+<div class="glass-card rounded-xl overflow-hidden group cursor-pointer" onclick="openQuickView('Black Truffle Wagyu', '$28.00', 'Hand-massaged Wagyu beef topped with shaved Italian black truffles, aged gruyère, and caramelized shallot jam.')">
+<div class="product-image-container h-72 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A macro photograph of a gourmet Wagyu beef burger with melted cheese and shaved truffles. The lighting is cinematic with deep shadows and warm highlights, highlighting the juicy texture of the meat and the glossy brioche bun. The background is a dark, minimalist charcoal surface that emphasizes the high-end culinary presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMphIVWH4jdP3qpzly7D0gieuDfELmXI2l4J-8E_tw0XinNK9xiaMhCWlpyMXANCnTD_bdksiyvOg8ciUJx9xFc_3bTGRuhp06ri4s0BBB9qW8zls__LVOcIkdu7DBMC1DEUQjfFG8bq7rvRIhqnviRopQLyPrMSLkD0AczUDbXIV7nFahQbhg-g7rX7w6LySVuVZgEIhl1sKr52fBuVX1aaFO1Yz45KlX-NDmHfUqRAIzeShatV3AGeCiDx9huybDWd2zwDtTqlI"/>
+<div class="absolute top-4 right-4">
+<span class="bg-primary-container/90 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Best Seller</span>
+</div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface">Black Truffle Wagyu</h3>
+<span class="font-label-caps text-primary text-body-lg">$28.00</span>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-2 mb-6 font-light">Hand-massaged Wagyu beef topped with shaved Italian black truffles, aged gruyère...</p>
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-on-surface-variant opacity-60">540 KCAL</span>
+<button class="w-12 h-12 rounded-full bg-surface-container-high border border-white/5 flex items-center justify-center hover:bg-primary-container hover:text-white transition-all active:scale-90" onclick="event.stopPropagation(); updateCart(1)">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2: Gold Leaf Pizza -->
+<div class="glass-card rounded-xl overflow-hidden group cursor-pointer" onclick="openQuickView('Royal Margherita', '$22.00', 'San Marzano DOP tomatoes, buffalo mozzarella, edible 24k gold leaf flakes, and fresh organic basil.')">
+<div class="product-image-container h-72 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A professional food photography shot of a premium Margherita pizza on a matte black stone plate. The crust is perfectly charred and airy, topped with bright red San Marzano sauce and melted white pearls of mozzarella. Subtle gold leaf flakes catch the light, adding a luxury finish. The mood is sophisticated and indulgent with low-key studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvZOJGUUFTVNa7fVjsMkm-5tUuaG1a46WEQZwuRNA3US8pvohkroMup_QfaFJOgicyKFNSVnZDzCzQ239U8uqKnISVlDdGWPnQNoN-eecOyTwWtyMqa4sewF8Npc75DngzEtHfYLS_dYcQL3VIv4oUGUMEkiMfTKvjyNqyuysnd69vtJXb_vGzlejewViO7wUrjhCjo--9XqEM0vWsWz-ILJI_e-D1Q6slDOvqH5hazaNg0G-51GkUzXqQWeAH8jarV_U-adDQshE"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface">Royal Margherita</h3>
+<span class="font-label-caps text-primary text-body-lg">$22.00</span>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-2 mb-6 font-light">San Marzano DOP tomatoes, buffalo mozzarella, edible 24k gold leaf flakes, and fresh basil.</p>
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-on-surface-variant opacity-60">VEGETARIAN</span>
+<button class="w-12 h-12 rounded-full bg-surface-container-high border border-white/5 flex items-center justify-center hover:bg-primary-container hover:text-white transition-all active:scale-90" onclick="event.stopPropagation(); updateCart(1)">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 3: Saffron Chicken -->
+<div class="glass-card rounded-xl overflow-hidden group cursor-pointer" onclick="openQuickView('Saffron Glazed Wings', '$19.00', 'Organic free-range chicken wings glazed in a Persian saffron and wildflower honey reduction.')">
+<div class="product-image-container h-72 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Glistening, golden-orange saffron chicken wings presented on a minimalist dark platter. The lighting is crisp, highlighting the honey-like glaze and vibrant yellow hues of the saffron. The atmosphere is upscale and refined, using a dark-mode aesthetic with soft colored glows behind the food to create depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxgDoGatDgNPunibosy9Uo4x9nHxGBE0p60o_sy4XCc2wjzhl3-7Xs1N24DAtasH9pzBr4E0mk33cO7jiXbYC354J5N61iyi9ihVbwSDnNgn-8jZEOXE14GISenDdbKH95XFQoM_y61FCXwhnCzq54GBl2lFBUpVsajilM1BaLEKtGy7k--uVmBjLN6hs8eQ8QMzgDxfrtEpTc503HNLTB2MC1WIXZg0rItCSSeV1UksqlEWXlYHO2KYOgz5qlLzJasjvUF2xM6wo"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface">Saffron Glazed Wings</h3>
+<span class="font-label-caps text-primary text-body-lg">$19.00</span>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-2 mb-6 font-light">Organic free-range chicken wings glazed in a Persian saffron and wildflower honey reduction.</p>
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-on-surface-variant opacity-60">SPICY</span>
+<button class="w-12 h-12 rounded-full bg-surface-container-high border border-white/5 flex items-center justify-center hover:bg-primary-container hover:text-white transition-all active:scale-90" onclick="event.stopPropagation(); updateCart(1)">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 4: Vegan Masterpiece -->
+<div class="glass-card rounded-xl overflow-hidden group cursor-pointer" onclick="openQuickView('Smoked Umami Beet', '$24.00', 'Applewood smoked beet patty, cashew truffle cream, micro-greens, on a charcoal-infused bun.')">
+<div class="product-image-container h-72 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A stunning vegan burger with a deep red beet-based patty and vibrant green micro-greens. The burger is housed in a unique charcoal-black bun. The presentation is sleek and artistic, photographed against a minimalist dark background with soft directional lighting that emphasizes the rich textures of the plant-based ingredients." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCom8Bi46fwHM4RaHtDNvnRf7vqVn5drpAvShD54VhvIOqdwxypGfX9HUTBU-EFqdQwAmJajwFc-N2ZYzGoU09B36aOicILUPnpec-nM8yoybFxKaFdBRbI008RkiCJZ8t6zA0FiRGStdNOie5CPe8-6P46N3kSYrBFGkOwsWyp_Z0DO4_8-LY6x_9W0MmYAYy8lY18xvlzBQLQx41V6-LPkttJwOnSKM9hAhlL_BSLZkopiRadey4UDGGL45iDOOZpd7Ul0CFGE6s"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface">Smoked Umami Beet</h3>
+<span class="font-label-caps text-primary text-body-lg">$24.00</span>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-2 mb-6 font-light">Applewood smoked beet patty, cashew truffle cream, micro-greens, on a charcoal bun.</p>
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-on-surface-variant opacity-60">VEGAN</span>
+<button class="w-12 h-12 rounded-full bg-surface-container-high border border-white/5 flex items-center justify-center hover:bg-primary-container hover:text-white transition-all active:scale-90" onclick="event.stopPropagation(); updateCart(1)">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 5: Lobster Sliders -->
+<div class="glass-card rounded-xl overflow-hidden group cursor-pointer" onclick="openQuickView('Caviar Lobster Roll', '$42.00', 'Butter-poached Atlantic lobster topped with Osetra caviar and chive blossom oil.')">
+<div class="product-image-container h-72 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Luxurious lobster rolls served on a sleek glass tray. The succulent pink lobster meat is visible, garnished with black caviar and green chive oil. The setting is high-end and cinematic, using dark charcoal tones and focused spotlighting to create an atmosphere of premium culinary art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsnu1mrnLUseNXxbTKwNk7gOI9Pr6KeBd0s0m_xw1cetRnwUf-NL-LBSuPnFTvfT-aSYrFyK_XitNgKJ6wTiTN9W0SGLyapvRKBaE8fsVrm70-dLbyhM9D4Dalwp_AIBBwtSDxui_KQA7G7NVpE1vPVxtXJEmijOepaZpCCwMmQV6XVzHz4TCfvNv5qXCAhI7Zufxg137vniBtHMfxDb7SgCqnHFmyzKDeUr_2e_G8xY0sH0Os9ppNffXsxI3-jWqCFZZlSO7eMQY"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface">Caviar Lobster Roll</h3>
+<span class="font-label-caps text-primary text-body-lg">$42.00</span>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-2 mb-6 font-light">Butter-poached Atlantic lobster topped with Osetra caviar and chive blossom oil.</p>
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-on-surface-variant opacity-60">PREMIUM</span>
+<button class="w-12 h-12 rounded-full bg-surface-container-high border border-white/5 flex items-center justify-center hover:bg-primary-container hover:text-white transition-all active:scale-90" onclick="event.stopPropagation(); updateCart(1)">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 6: Gold Fries -->
+<div class="glass-card rounded-xl overflow-hidden group cursor-pointer" onclick="openQuickView('Truffle Gold Fries', '$14.00', 'Double-cooked hand-cut fries tossed in white truffle oil and dusted with parmesan snow.')">
+<div class="product-image-container h-72 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Gourmet hand-cut fries piled elegantly in a silver wire basket. They are dusted with white parmesan shavings and garnished with parsley. The background is a moody, dark bistro setting with soft bokeh lights and a premium glassmorphic aesthetic. The lighting highlights the golden crispness of the fries." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcC9rdDs53fTeq6p9rPLrg6859wJhwdoYtbXvgayweFeruKUUo9qUzh28YMPD6wZEvg8X7iCkDXhU_h7qkyBadaii2IF_mhkpNaT6jXfyMQ2ypqN0aUg03tB83zWLEEI1g8DrOxv_mx2cOVNDi_zPLLepum8Vo34t2yZN0vY6Px0YDYJ6U4nsCpZuEElnaLQwCSjTu0X8fzt03PjMkA1UVs2RxBjvPmqzGTbCTyG5BRpbMLQfGdai-Asc8tKc6rFlE4FnHGoJdzh4"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-on-surface">Truffle Gold Fries</h3>
+<span class="font-label-caps text-primary text-body-lg">$14.00</span>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-2 mb-6 font-light">Double-cooked hand-cut fries tossed in white truffle oil and dusted with parmesan snow.</p>
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-on-surface-variant opacity-60">SIDES</span>
+<button class="w-12 h-12 rounded-full bg-surface-container-high border border-white/5 flex items-center justify-center hover:bg-primary-container hover:text-white transition-all active:scale-90" onclick="event.stopPropagation(); updateCart(1)">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Cart Summary -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 translate-y-24 transition-transform duration-500" id="cart-summary">
+<button class="bg-primary-container text-white px-10 py-5 rounded-full flex items-center gap-6 shadow-[0_10px_40px_rgba(225,29,72,0.4)] backdrop-blur-xl group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="font-label-caps text-label-caps bg-white/20 px-2 py-0.5 rounded-md" id="cart-count">0 ITEMS</span>
+</div>
+<div class="h-6 w-[1px] bg-white/20"></div>
+<span class="font-headline-md text-headline-md">$<span id="cart-total">0.00</span></span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<!-- Quick View Modal (Hidden by default) -->
+<div class="fixed inset-0 z-[60] hidden" id="quick-view">
+<div class="absolute inset-0 bg-background/90 backdrop-blur-sm" onclick="closeQuickView()"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-2xl glass-card rounded-2xl overflow-hidden">
+<button class="absolute top-6 right-6 z-10 w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-primary-container transition-colors" onclick="closeQuickView()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="grid md:grid-cols-2">
+<div class="h-64 md:h-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Detailed close-up of a premium food item for the quick view modal. The focus is on the intricate textures and fresh ingredients. The lighting is cinematic, with a soft red glow highlighting the edges, consistent with the Luxe Bites brand identity." id="qv-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtrX0D_2MWgOOQZP9HjxE9LVYDgJ-KyIupW42_6uToAHMYWdIc6xDKu6uandYlSbcRJv2r9eF24YARIqxVinzymYxt91_dHiFwXXS6Pai-msXSxmmhJNKLwk28wdB_Z4E4XrrhlocwC5_pcE1hmJkSPng9mzU3c1Z0ZsJz6N4wpQvR9hEHnark2cpsJ-h7YLSf7lIwNSWCytvGh5hyYhNgxSiLeBFtcPfU6DNU_jUmhZcYtdA1jDx9Yw5caZaXQ5L3wVvqBWgu07M"/>
+</div>
+<div class="p-10 flex flex-col justify-center">
+<span class="font-label-caps text-primary mb-4 tracking-[0.2em]">CRAFTED BY CHEF</span>
+<h2 class="font-display-lg text-headline-lg mb-4" id="qv-title">Black Truffle Wagyu</h2>
+<p class="text-on-surface-variant text-body-md mb-8 font-light" id="qv-desc">Hand-massaged Wagyu beef topped with shaved Italian black truffles, aged gruyère, and caramelized shallot jam.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-display-lg-mobile text-primary-container font-extrabold" id="qv-price">$28.00</span>
+<button class="bg-primary-container text-white px-8 py-3 rounded-full font-bold transition-all active:scale-95 shadow-[0_5px_15px_rgba(225,29,72,0.3)]" onclick="updateCart(1); closeQuickView()">Add to Order</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-16">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<span class="font-display-lg text-headline-md text-on-surface mb-6 block">LUXE BITES</span>
+<p class="text-on-surface-variant text-body-md font-light">Redefining fast food as a premium, digital-first culinary experience.</p>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-caps text-label-caps text-secondary mb-6">EXPLORE</h4>
+<a class="block text-on-surface-variant hover:text-on-surface transition-colors" href="#">Digital Menu</a>
+<a class="block text-on-surface-variant hover:text-on-surface transition-colors" href="#">Gift Cards</a>
+<a class="block text-on-surface-variant hover:text-on-surface transition-colors" href="#">Bulk Orders</a>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-caps text-label-caps text-secondary mb-6">COMPANY</h4>
+<a class="block text-on-surface-variant hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
+<a class="block text-on-surface-variant hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+<a class="block text-on-surface-variant hover:text-on-surface transition-colors" href="#">Careers</a>
+</div>
+<div class="space-y-6">
+<h4 class="font-label-caps text-label-caps text-secondary">SUBSCRIBE</h4>
+<div class="flex border-b border-outline-variant pb-2">
+<input class="bg-transparent border-none focus:ring-0 text-on-surface font-label-caps w-full placeholder:text-outline-variant" placeholder="Email Address" type="email"/>
+<button class="material-symbols-outlined text-primary">east</button>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-white/5 transition-all cursor-pointer"><span class="material-symbols-outlined text-[18px]">public</span></div>
+<div class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-white/5 transition-all cursor-pointer"><span class="material-symbols-outlined text-[18px]">favorite</span></div>
+<div class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-white/5 transition-all cursor-pointer"><span class="material-symbols-outlined text-[18px]">camera</span></div>
+</div>
+</div>
+</div>
+<div class="mt-16 text-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant opacity-40">© 2024 LUXE BITES GOURMET. ALL RIGHTS RESERVED.</span>
+</div>
+</footer>
+<script>
+        let cartItemCount = 0;
+        let cartTotalPrice = 0;
+
+        function updateCart(amount) {
+            cartItemCount += amount;
+            // Simulated price increments
+            cartTotalPrice += 25.00; 
+
+            const summary = document.getElementById('cart-summary');
+            const countEl = document.getElementById('cart-count');
+            const totalEl = document.getElementById('cart-total');
+
+            countEl.textContent = `${cartItemCount} ${cartItemCount === 1 ? 'ITEM' : 'ITEMS'}`;
+            totalEl.textContent = cartTotalPrice.toFixed(2);
+
+            if (cartItemCount > 0) {
+                summary.classList.remove('translate-y-24');
+                summary.classList.add('translate-y-0');
+            }
+        }
+
+        function openQuickView(title, price, desc) {
+            const modal = document.getElementById('quick-view');
+            document.getElementById('qv-title').textContent = title;
+            document.getElementById('qv-price').textContent = price;
+            document.getElementById('qv-desc').textContent = desc;
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quick-view');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Filter button behavior
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('filter-active');
+                    b.classList.add('text-on-surface-variant');
+                });
+                btn.classList.add('filter-active');
+                btn.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>
